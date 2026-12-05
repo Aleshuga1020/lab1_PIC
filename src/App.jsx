@@ -8,7 +8,12 @@ import TextAnswer from "./components/TextAnswer";
 import AdminQuestionForm from "./components/AdminQuestionForm";
 import questions from "./data/questions";
 
-const App = () => (
+const App = () => {
+  const handleClear = () => {
+    console.log("Borrar mis respuestas");
+  };
+
+  return (
   <>
     <Header />
     <main className="main">
@@ -30,6 +35,9 @@ const App = () => (
         <QuestionCard question={questions[2]} number={3} total={questions.length}>
           <TextAnswer questionId={questions[2].id} />
         </QuestionCard>
+        <button type="button" className="button button-secondary" onClick={handleClear}>
+          Borrar mis respuestas
+        </button>
       </Panel>
 
       <Panel id="admin" title="Administración">
@@ -38,6 +46,7 @@ const App = () => (
     </main>
     <Footer />
   </>
-);
+  );
+};
 
 export default App;

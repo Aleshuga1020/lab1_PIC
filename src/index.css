@@ -82,3 +82,17 @@ textarea { resize: vertical; }
 
 .footer { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
 .footer p { margin: 0; }
+
+.button-secondary {
+  margin-top: 1.25rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.button-secondary:hover { background: #eef5f1; }
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
