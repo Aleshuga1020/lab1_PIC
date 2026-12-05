@@ -1,8 +1,9 @@
-const ChoiceOption = ({ questionId, option }) => {
+const ChoiceOption = ({ questionId, option, checked, onAnswer }) => {
   const inputId = `question-${questionId}-${option.value}`;
 
+  // El evento sube: la opción avisa a App, que es el dueño de answers.
   const handleChange = () => {
-    console.log(`Pregunta ${questionId}: ${option.label}`);
+    onAnswer(questionId, option.value);
   };
 
   return (
@@ -12,6 +13,7 @@ const ChoiceOption = ({ questionId, option }) => {
         type="radio"
         name={`question-${questionId}`}
         value={option.value}
+        checked={checked}
         onChange={handleChange}
       />
       <label htmlFor={inputId}>{option.label}</label>
